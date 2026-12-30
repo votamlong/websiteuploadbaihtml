@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bài tập mẫu — Trắc nghiệm Tin học 6</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 20px;
+        font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+        background: #f8fafc;
+        color: #0f172a;
+        line-height: 1.5;
+      }
+      .container {
+        max-width: 780px;
+        margin: 0 auto;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 1.4rem;
+        color: #1d4ed8;
+      }
+      .subtitle {
+        margin: 0 0 20px;
+        color: #475569;
+        font-size: 0.95rem;
+      }
+      .question {
+        margin-bottom: 18px;
+        padding: 16px;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        background: #f8fafc;
+      }
+      .question.correct {
+        border-color: #10b981;
+        background: #ecfdf5;
+      }
+      .question.wrong {
+        border-color: #ef4444;
+        background: #fef2f2;
+      }
+      .q-title {
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .option {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 10px;
+        margin-bottom: 6px;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: border-color 0.15s, background 0.15s;
+      }
+      .option:hover {
+        border-color: #2563eb;
+        background: #eff6ff;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        margin-top: 22px;
+      }
+      button {
+        border: none;
+        border-radius: 10px;
+        padding: 12px 22px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .btn-primary {
+        background: #2563eb;
+        color: #ffffff;
+      }
+      .btn-primary:hover {
+        background: #1d4ed8;
+      }
+      .btn-secondary {
+        background: #e2e8f0;
+        color: #334155;
+      }
+      .result-box {
+        display: none;
+        margin-top: 18px;
+        padding: 16px;
+        border-radius: 12px;
+        background: #ecfdf5;
+        border: 1px solid #6ee7b7;
+        color: #065f46;
+      }
+      .result-box.show {
+        display: block;
+      }
+      .score-big {
+        font-size: 1.5rem;
+        font-weight: 800;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Trắc nghiệm nhanh: Thông tin và Dữ liệu (Tin học 6)</h1>
+      <p class="subtitle">
+        Chọn 1 đáp án đúng cho mỗi câu hỏi, sau đó bấm <strong>Chấm điểm</strong>. Điểm sẽ
+        tự động gửi về hệ thống để em bấm <strong>Nộp bài / Hoàn thành</strong>.
+      </p>
+
+      <form id="quizForm">
+        <div class="question" data-answer="B">
+          <div class="q-title">Câu 1: Đơn vị cơ bản nhỏ nhất để lưu trữ dữ liệu trong máy tính là gì?</div>
+          <label class="option"><input type="radio" name="q1" value="A" /> A. Byte</label>
+          <label class="option"><input type="radio" name="q1" value="B" /> B. Bit</label>
+          <label class="option"><input type="radio" name="q1" value="C" /> C. Kilobyte</label>
+          <label class="option"><input type="radio" name="q1" value="D" /> D. Megabyte</label>
+        </div>
+
+        <div class="question" data-answer="C">
+          <div class="q-title">Câu 2: 1 Byte bằng bao nhiêu Bit?</div>
+          <label class="option"><input type="radio" name="q2" value="A" /> A. 2 Bit</label>
+          <label class="option"><input type="radio" name="q2" value="B" /> B. 4 Bit</label>
+          <label class="option"><input type="radio" name="q2" value="C" /> C. 8 Bit</label>
+          <label class="option"><input type="radio" name="q2" value="D" /> D. 16 Bit</label>
+        </div>
+
+        <div class="question" data-answer="A">
+          <div class="q-title">Câu 3: Thiết bị nào sau đây là thiết bị vào (Input)?</div>
+          <label class="option"><input type="radio" name="q3" value="A" /> A. Bàn phím và chuột</label>
+          <label class="option"><input type="radio" name="q3" value="B" /> B. Màn hình máy tính</label>
+          <label class="option"><input type="radio" name="q3" value="C" /> C. Loa</label>
+          <label class="option"><input type="radio" name="q3" value="D" /> D. Máy in</label>
+        </div>
+
+        <div class="question" data-answer="D">
+          <div class="q-title">Câu 4: Dữ liệu trong máy tính được biểu diễn bằng hệ đếm nào?</div>
+          <label class="option"><input type="radio" name="q4" value="A" /> A. Hệ thập phân (0–9)</label>
+          <label class="option"><input type="radio" name="q4" value="B" /> B. Hệ bát phân</label>
+          <label class="option"><input type="radio" name="q4" value="C" /> C. Hệ thập lục phân</label>
+          <label class="option"><input type="radio" name="q4" value="D" /> D. Hệ nhị phân (0 và 1)</label>
+        </div>
+
+        <div class="question" data-answer="B">
+          <div class="q-title">Câu 5: Ba hoạt động cơ bản trong quá trình xử lý thông tin của máy tính là gì?</div>
+          <label class="option"><input type="radio" name="q5" value="A" /> A. Mở máy, gõ văn bản, tắt máy</label>
+          <label class="option"><input type="radio" name="q5" value="B" /> B. Thu nhận, xử lý và xuất (lưu trữ/truyền) thông tin</label>
+          <label class="option"><input type="radio" name="q5" value="C" /> C. In ấn, sao chép, xóa tệp</label>
+          <label class="option"><input type="radio" name="q5" value="D" /> D. Nghe nhạc, xem phim, chơi trò chơi</label>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn-primary">Chấm điểm ngay</button>
+          <button type="button" id="resetBtn" class="btn-secondary">Làm lại</button>
+        </div>
+      </form>
+
+      <div id="resultBox" class="result-box">
+        <div class="score-big" id="scoreText"></div>
+        <div id="detailText" style="margin-top: 4px; font-size: 0.92rem;"></div>
+      </div>
+    </div>
+
+    <script>
+      const form = document.getElementById('quizForm');
+      const resultBox = document.getElementById('resultBox');
+      const scoreText = document.getElementById('scoreText');
+      const detailText = document.getElementById('detailText');
+      const resetBtn = document.getElementById('resetBtn');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const questions = document.querySelectorAll('.question');
+        let correctCount = 0;
+
+        questions.forEach((qEl, idx) => {
+          const expected = qEl.getAttribute('data-answer');
+          const checked = form.querySelector(`input[name="q${idx + 1}"]:checked`);
+          qEl.classList.remove('correct', 'wrong');
+          if (checked && checked.value === expected) {
+            correctCount++;
+            qEl.classList.add('correct');
+          } else {
+            qEl.classList.add('wrong');
+          }
+        });
+
+        const totalQuestions = questions.length;
+        const score = Number(((correctCount / totalQuestions) * 10).toFixed(2));
+        const details = `Đúng ${correctCount}/${totalQuestions} câu`;
+
+        scoreText.textContent = `Kết quả: ${score} / 10 điểm`;
+        detailText.textContent = `${details}. Hệ thống đã nhận điểm — em hãy nhấn nút "Nộp bài / Hoàn thành" ở thanh trên cùng!`;
+        resultBox.classList.add('show');
+
+        // Gửi kết quả về website chứa iframe qua window.postMessage
+        window.parent.postMessage(
+          {
+            type: 'QUIZ_RESULT',
+            score: score,
+            maxScore: 10,
+            correctCount: correctCount,
+            totalQuestions: totalQuestions,
+            details: details,
+            autoSubmit: false,
+          },
+          '*'
+        );
+      });
+
+      resetBtn.addEventListener('click', function () {
+        form.reset();
+        document.querySelectorAll('.question').forEach((qEl) => {
+          qEl.classList.remove('correct', 'wrong');
+        });
+        resultBox.classList.remove('show');
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+name = "website-bai-tap-html"
+compatibility_date = "2025-03-01"
+pages_build_output_dir = "dist"
+
+# Khi deploy trên Cloudflare Pages:
+# 1. Vào Workers & Pages -> KV -> Tạo 1 KV Namespace (VD: PORTAL_KV)
+# 2. Vào Pages project -> Settings -> Functions -> KV namespace bindings:
+#    - Variable name: PORTAL_KV
+#    - KV namespace: chọn namespace vừa tạo
+# 3. Vào Settings -> Environment variables, đặt:
+#    - TEACHER_PASSWORD = (mật khẩu giáo viên của bạn)
+#    - AUTH_SECRET = (chuỗi bí mật ngẫu nhiên dài)
+#    - GOOGLE_SHEET_ID = 11U1A_Kvrs6wfmNT0k3nMLZiNQIyOw7ZQjmB7Hq4va1c
